@@ -56,7 +56,7 @@ body.full-width .container {
 .form-control,
 .awesomplete>input,
 .like-disabled-input {
-    border-radius: 4px !important;
+    border-radius: 15px !important;
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
     height: 32px !important;
     padding: 6px 10px !important;
@@ -395,7 +395,7 @@ body.full-width .container {
 
 ul#awesomplete_list_1 {
     z-index: 9999999999999;
-    border : 0.2px solid var(--primary)
+    border: 0.2px solid var(--primary)
 }
 
 /* Page blur effect when search is active */
@@ -436,11 +436,12 @@ input[type=checkbox]:checked {
     position: absolute;
     right: 2.5rem;
 }
+
 .layout-main-section .awesomplete {
     display: flex;
 }
 
-.layout-main-section .awesomplete > [role=listbox] {
+.layout-main-section .awesomplete>[role=listbox] {
     width: 80% !important;
     top: 2rem !important;
 }

@@ -37,8 +37,8 @@ app_include_css = [
 
 app_include_js = [
     "/assets/infintrix_theme/js/infintrix_erp.js",
-    "/assets/infintrix_theme/js/top_menu.js",
-    "/assets/infintrix_theme/js/sidebar_menu/build/sidebar.js"
+    # "/assets/infintrix_theme/js/top_menu.js",
+    # "/assets/infintrix_theme/js/sidebar_menu/build/sidebar.js"
     #  "/assets/infintrix_theme/js/submenu.js",
     #   "/assets/infintrix_theme/js/custom-menu/build/menu.js"
 ]

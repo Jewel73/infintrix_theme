@@ -132,93 +132,93 @@ $(document).ready(() => {
 		languageSwitchButton.style.border = "none";
 		languageSwitchButton.style.cursor = "pointer";
 
-		function tryAddingButton() {
-			const fullscreenButton = document.querySelector("#fullscreenToggleButton");
-			if (fullscreenButton) {
-				if (!document.getElementById("languageSwitchButton")) {
-					fullscreenButton.parentNode.insertBefore(
-						languageSwitchButton,
-						fullscreenButton.nextSibling
-					);
-				}
+		// function tryAddingButton() {
+		// 	const fullscreenButton = document.querySelector("#fullscreenToggleButton");
+		// 	if (fullscreenButton) {
+		// 		if (!document.getElementById("languageSwitchButton")) {
+		// 			fullscreenButton.parentNode.insertBefore(
+		// 				languageSwitchButton,
+		// 				fullscreenButton.nextSibling
+		// 			);
+		// 		}
 
-				languageSwitchButton.addEventListener("click", () => {
-					frappe.call({
-						method: "frappe.client.get_list",
-						args: {
-							doctype: "Language",
-							fields: ["language_name"],
-							limit_page_length: 0,
-						},
-						callback: function (response) {
-							if (response.message) {
-								const languages = response.message.map(lang => lang.language_name);
+		// 		languageSwitchButton.addEventListener("click", () => {
+		// 			frappe.call({
+		// 				method: "frappe.client.get_list",
+		// 				args: {
+		// 					doctype: "Language",
+		// 					fields: ["language_name"],
+		// 					limit_page_length: 0,
+		// 				},
+		// 				callback: function (response) {
+		// 					if (response.message) {
+		// 						const languages = response.message.map(lang => lang.language_name);
 
-								frappe.prompt(
-									[
-										{
-											label: __("Select Language"),
-											fieldname: "language",
-											fieldtype: "Select",
-											options: languages,
-											reqd: 1,
-										},
-									],
-									(values) => {
-										const selectedLanguage = values.language;
-										console.log("Selected Language:", selectedLanguage);
+		// 						frappe.prompt(
+		// 							[
+		// 								{
+		// 									label: __("Select Language"),
+		// 									fieldname: "language",
+		// 									fieldtype: "Select",
+		// 									options: languages,
+		// 									reqd: 1,
+		// 								},
+		// 							],
+		// 							(values) => {
+		// 								const selectedLanguage = values.language;
+		// 								console.log("Selected Language:", selectedLanguage);
 
-										frappe.call({
-											method: "frappe.core.doctype.user.user.set_language",
-											args: { language: selectedLanguage },
-											callback: function () {
-												frappe.msgprint(__("Language switched to " + selectedLanguage));
-												location.reload(); // Reload the page to apply the language change
-											},
-											error: function () {
-												frappe.msgprint(__("Failed to switch language. Please ensure the method exists."));
-											},
-										});
-									},
-									__("Switch Language"),
-									__("Submit")
-								);
-							} else {
-								frappe.msgprint(__("No languages found."));
-							}
-						},
-						error: function (error) {
-							console.error("Error fetching languages:", error);
-							frappe.msgprint(__("Failed to fetch languages."));
-						},
-					});
-					// const currentTheme = getCurrentTheme();
-					// console.log("Current theme:", currentTheme);
-					// const theme_to_switch = currentTheme === "light" ? "Dark" : "Light";
-					// frappe.call({
-					// 	method: "frappe.core.doctype.user.user.switch_theme",
-					// 	args: { theme: theme_to_switch },
-					// 	callback: function (response) {
-					// 		document.documentElement.setAttribute(
-					// 			"data-theme",
-					// 			theme_to_switch.toLowerCase()
-					// 		);
-					// 		themeToggleButton.innerHTML =
-					// 			theme_to_switch === "Light" ? moon_icon_svg : sun_icon_svg;
-					// 	},
-					// 	error: function (error) {
-					// 		console.error("Error switching theme:", error);
-					// 		frappe.msgprint(__("Failed to switch theme."));
-					// 	},
-					// });
-				});
-			} else {
-				// Retry after a short delay if #fullscreenToggleButton is not available yet
-				setTimeout(tryAddingButton, 500);
-			}
-		}
+		// 								frappe.call({
+		// 									method: "frappe.core.doctype.user.user.set_language",
+		// 									args: { language: selectedLanguage },
+		// 									callback: function () {
+		// 										frappe.msgprint(__("Language switched to " + selectedLanguage));
+		// 										location.reload(); // Reload the page to apply the language change
+		// 									},
+		// 									error: function () {
+		// 										frappe.msgprint(__("Failed to switch language. Please ensure the method exists."));
+		// 									},
+		// 								});
+		// 							},
+		// 							__("Switch Language"),
+		// 							__("Submit")
+		// 						);
+		// 					} else {
+		// 						frappe.msgprint(__("No languages found."));
+		// 					}
+		// 				},
+		// 				error: function (error) {
+		// 					console.error("Error fetching languages:", error);
+		// 					frappe.msgprint(__("Failed to fetch languages."));
+		// 				},
+		// 			});
+		// 			// const currentTheme = getCurrentTheme();
+		// 			// console.log("Current theme:", currentTheme);
+		// 			// const theme_to_switch = currentTheme === "light" ? "Dark" : "Light";
+		// 			// frappe.call({
+		// 			// 	method: "frappe.core.doctype.user.user.switch_theme",
+		// 			// 	args: { theme: theme_to_switch },
+		// 			// 	callback: function (response) {
+		// 			// 		document.documentElement.setAttribute(
+		// 			// 			"data-theme",
+		// 			// 			theme_to_switch.toLowerCase()
+		// 			// 		);
+		// 			// 		themeToggleButton.innerHTML =
+		// 			// 			theme_to_switch === "Light" ? moon_icon_svg : sun_icon_svg;
+		// 			// 	},
+		// 			// 	error: function (error) {
+		// 			// 		console.error("Error switching theme:", error);
+		// 			// 		frappe.msgprint(__("Failed to switch theme."));
+		// 			// 	},
+		// 			// });
+		// 		});
+		// 	} else {
+		// 		// Retry after a short delay if #fullscreenToggleButton is not available yet
+		// 		setTimeout(tryAddingButton, 500);
+		// 	}
+		// }
 
-		tryAddingButton();
+		// tryAddingButton();
 	}
 
 	addFullscreenToggleButton();
@@ -226,59 +226,59 @@ $(document).ready(() => {
 	addLanguageSwitchButton()
 });
 
-(function () {
-  // Helper to open new doc (prefer frappe.new_doc)
-  function openNewDoc(doctype) {
-    try {
-      if (window.frappe && typeof window.frappe.new_doc === "function") {
-        window.frappe.new_doc(doctype);
-        return;
-      }
-    } catch (err) {
-      console.warn("frappe.new_doc failed:", err);
-    }
-    // fallback to Desk route
-    window.open("/app/" + encodeURIComponent(doctype) + "/new", "_blank");
-  }
+// (function () {
+//   // Helper to open new doc (prefer frappe.new_doc)
+//   function openNewDoc(doctype) {
+//     try {
+//       if (window.frappe && typeof window.frappe.new_doc === "function") {
+//         window.frappe.new_doc(doctype);
+//         return;
+//       }
+//     } catch (err) {
+//       console.warn("frappe.new_doc failed:", err);
+//     }
+//     // fallback to Desk route
+//     window.open("/app/" + encodeURIComponent(doctype) + "/new", "_blank");
+//   }
 
-  function addButton(input) {
-    if (input.dataset._btnAdded === "1") return;
+//   function addButton(input) {
+//     if (input.dataset._btnAdded === "1") return;
 
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.textContent = "+";
-    btn.className = "link-add-btn btn-primary";
-    btn.style.padding = "4px 10px";
-    btn.style.border = "1px solid #ccc";
-    btn.style.borderRadius = "4px";
-    btn.style.background = "#f8f9fa";
-    btn.style.cursor = "pointer";
-    btn.style.marginLeft = "4px";
+//     const btn = document.createElement("button");
+//     btn.type = "button";
+//     btn.textContent = "+";
+//     btn.className = "link-add-btn btn-primary";
+//     btn.style.padding = "4px 10px";
+//     btn.style.border = "1px solid #ccc";
+//     btn.style.borderRadius = "4px";
+//     btn.style.background = "#f8f9fa";
+//     btn.style.cursor = "pointer";
+//     btn.style.marginLeft = "4px";
 
-    btn.addEventListener("click", () => {
-      const target = input.dataset.target || input.dataset.doctype || "record";
-      openNewDoc(target);
-    });
+//     btn.addEventListener("click", () => {
+//       const target = input.dataset.target || input.dataset.doctype || "record";
+//       openNewDoc(target);
+//     });
 
-    input.insertAdjacentElement("afterend", btn);
-    input.dataset._btnAdded = "1";
-  }
+//     input.insertAdjacentElement("afterend", btn);
+//     input.dataset._btnAdded = "1";
+//   }
 
-  function processAll() {
-    document.querySelectorAll('input[data-fieldtype="Link"]').forEach(addButton);
-  }
+//   function processAll() {
+//     document.querySelectorAll('input[data-fieldtype="Link"]').forEach(addButton);
+//   }
 
-  // Initial run once DOM is ready
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", processAll);
-  } else {
-    processAll();
-  }
+//   // Initial run once DOM is ready
+//   if (document.readyState === "loading") {
+//     document.addEventListener("DOMContentLoaded", processAll);
+//   } else {
+//     processAll();
+//   }
 
-  // Watch for dynamically inserted fields
-  const mo = new MutationObserver(() => processAll());
-  mo.observe(document.body, { childList: true, subtree: true });
-})();
+//   // Watch for dynamically inserted fields
+//   const mo = new MutationObserver(() => processAll());
+//   mo.observe(document.body, { childList: true, subtree: true });
+// })();
 
 // (function () {
 //   function addButton(input) {

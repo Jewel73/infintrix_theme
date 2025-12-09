@@ -44,6 +44,11 @@
     border: 1px solid var(--border-color) !important;
     color: var(--heading-color) !important;
 
+    div.widget-label>div.widget-title>span {
+        color: var(--primary) !important;
+    }
+
+
     .page-title .title-text {
         color: var(--heading-color) !important;
     }
@@ -312,5 +317,5 @@
         background-color: color-mix(in srgb, var(--primary) 50%, var(--fg-color) 100%);
     }
 
-    
+
 }

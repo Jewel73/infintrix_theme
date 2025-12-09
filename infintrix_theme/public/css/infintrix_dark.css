@@ -46,6 +46,9 @@
     color: var(--heading-color) !important;
 
 
+    div.widget-label>div.widget-title>span {
+        color: var(--primary) !important;
+    }
 
     .page-title .title-text {
         color: var(--heading-color) !important;

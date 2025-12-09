@@ -58,7 +58,7 @@ body.full-width .container {
 .like-disabled-input {
     border-radius: 15px !important;
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    height: 32px !important;
+    min-height: 32px !important;
     padding: 6px 10px !important;
 }
 

@@ -26,9 +26,9 @@ app_license = "mit"
 
 # include js, css files in header of desk.html
 app_include_css = [
-    "/assets/infintrix_theme/css/infintrix_erp.css",
-    "/assets/infintrix_theme/css/infintrix_light.css",
-    "/assets/infintrix_theme/css/infintrix_dark.css",
+    "/assets/infintrix_theme/css/infintrix_erp.css?v=20251210_1",
+    "/assets/infintrix_theme/css/infintrix_light.css?v=20251210_1",
+    "/assets/infintrix_theme/css/infintrix_dark.css?v=20251210_1",
     "/assets/infintrix_theme/css/top_menu.css",
     "/assets/infintrix_theme/js/sidebar_menu/build/sidebar.css"
     # "/assets/infintrix_theme/css/submenu.css",

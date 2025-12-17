@@ -48,8 +48,14 @@
         color: var(--primary) !important;
     }
 
+    .frappe-control[data-fieldname="finance_layout"] {
+        background: #fffbf9 !important;
+        border-radius: 8px !important;
+    }
+
     .form-in-grid .form-section {
-        background: #f7f7f7 !important;
+        /* background: #f3f3f3 !important; */
+        border: 1px solid #ffe9e9 !important;
     }
 
     .page-title .title-text {
